@@ -1,7 +1,9 @@
-const crypto = require("node:crypto");
-const fs = require("node:fs");
-const path = require("node:path");
+import crypto from "node:crypto";
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
 
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, "..");
 const outputDirectory = fs.existsSync(path.join(root, "out", "index.html"))
   ? path.join(root, "out")
@@ -44,6 +46,10 @@ function shouldPrecache(relativePath) {
   }
 
   if (relativePath.endsWith(".txt")) {
+    return true;
+  }
+
+  if (relativePath.endsWith(".css")) {
     return true;
   }
 
