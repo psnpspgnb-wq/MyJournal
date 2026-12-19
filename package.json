@@ -1,12 +1,12 @@
 {
   "name": "myjournal_type2_app",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "private": true,
   "scripts": {
     "dev": "cross-env TURBOPACK=0 next dev",
-    "build": "cross-env TURBOPACK=0 next build && node scripts/fix-sw-paths.js",
+    "build": "cross-env TURBOPACK=0 next build && node scripts/fix-sw-paths.mjs",
     "start": "next start",
-    "lint": "next lint"
+    "lint": "eslint app scripts"
   },
   "dependencies": {
     "@ducanh2912/next-pwa": "^10.2.9",

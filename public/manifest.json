@@ -1,0 +1,22 @@
+{
+    "name": "My Journal App",
+    "short_name": "Journal",
+    "description": "My personal journal application",
+    "start_url": "/MyJournal/",
+    "display": "standalone",
+    "background_color": "#ffffff",
+    "theme_color": "#000000",
+    "scope": "/MyJournal/",
+    "icons": [
+        {
+            "src": "/MyJournal/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "/MyJournal/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        }
+    ]
+}
