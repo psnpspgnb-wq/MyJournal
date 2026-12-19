@@ -1,36 +1,22 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# My Journal PWA
 
-## Getting Started
+## 現在のリポジトリ構成
 
-First, run the development server:
+GitHub Pagesで公開する静的エクスポートをリポジトリのルートに保存しています。`index.html`、各画面のHTML、`_next/static/`、`manifest.json`、`sw.js` が現在のアプリ本体です。
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+`scripts/fix-sw-paths.js` は静的エクスポート後に実行し、画面のService Worker登録、`/MyJournal/` のマニフェスト設定、実ファイルに基づくプリキャッシュ一覧を整えます。既存の画面レイアウト・フォント・内容は変更しません。
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+このリポジトリには元のNext.js画面ソース（`app/` または `src/`）が含まれていません。そのため、現在の版は公開可能な静的ソーススナップショットであり、元のReactアプリを再ビルドできる完全なソース一式ではありません。GitHubリリースのソースアーカイブには、この静的アプリ一式とビルド補助スクリプトが含まれます。
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## バージョンとロールバック
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- `v0.1.0`: PWA修正前の初期状態。ロールバック基準として保持します。
+- `v0.1.1`: Service Worker登録、オフライン用プリキャッシュ、PWAパスを修正した版です。
 
-## Learn More
+公開版はGitタグとGitHubリリースで管理します。過去版へ戻す場合は、対象タグのソースアーカイブを使ってその版を再デプロイしてください。ロールバック基準のタグは削除・変更しないでください。
 
-To learn more about Next.js, take a look at the following resources:
+## 現在の検証状況
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+ローカルChromiumでは、Service Workerの有効化、オフラインでの画面起動、IndexedDBに保存した日記の読み戻しを確認しています。Android ChromeとiPhone Safariの実機確認、および公開URLでの直接確認は未完了です。
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+履歴画面には日付のサーバー／クライアント初期値が異なるhydration errorが残っています。元ソース復元後に修正し、本番ビルドと実機検証を行う必要があります。調査状況はGitHubイシュー #1 を参照してください。
