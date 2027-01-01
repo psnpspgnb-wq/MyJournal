@@ -27,6 +27,6 @@ npm run build
 
 再構成版はESLintとNext.jsの静的ビルドに成功し、出力された103件のプリキャッシュURLがすべて存在することを確認しています。日付初期値は静的生成時に決定してhydration時に共有し、その後に端末の現在日付へ更新する実装です。
 
-GitHub Pagesの現在の公開設定はLegacy（リポジトリ直下）です。Pagesのビルド元をGitHub Actionsへ切り替えるまでは、再構成ソースから作った `out/` は公開されません。
+GitHub Pagesの公開設定はGitHub Actionsに切り替え済みです。mainへの反映後、依存復元・lint・静的ビルド・Pagesデプロイが成功したことを確認しています。
 
-再構成版のブラウザー操作・オフライン試験、Android Chrome／iPhone Safariの実機確認、公開URLの直接確認はまだ行っていません。実機試験はコードの確認が進んだ後に実施する予定です。調査経緯と残件はGitHubイシュー #1 を参照してください。
+この実行環境では公開URLのDNS解決ができず、配信内容の直接確認は未完了です。再構成版のブラウザー操作・オフライン試験、Android Chrome／iPhone Safariの実機確認も未実施です。調査経緯と残件はGitHubイシュー #1 を参照してください。
